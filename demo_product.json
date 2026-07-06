@@ -1,0 +1,44 @@
+{
+  "product": "Acme Store — Checkout Flow",
+  "nodes": [
+    { "id": "cart",          "type": "Page",    "label": "Cart" },
+    { "id": "checkout",      "type": "Page",    "label": "Checkout" },
+    { "id": "payment",       "type": "Page",    "label": "Payment" },
+    { "id": "confirmation",  "type": "Page",    "label": "Confirmation" },
+
+    { "id": "apply_discount", "type": "Action", "label": "Apply Discount Code" },
+    { "id": "remove_item",    "type": "Action", "label": "Remove Item" },
+    { "id": "submit_payment", "type": "Action", "label": "Submit Payment" },
+
+    { "id": "checkout_feature", "type": "Feature", "label": "Checkout" }
+  ],
+  "edges": [
+    { "source": "cart",     "target": "checkout",     "type": "LEADS_TO" },
+    { "source": "checkout", "target": "payment",      "type": "LEADS_TO" },
+    { "source": "payment",  "target": "confirmation", "type": "LEADS_TO" },
+
+    { "source": "cart",    "target": "apply_discount", "type": "HAS_ACTION" },
+    { "source": "cart",    "target": "remove_item",    "type": "HAS_ACTION" },
+    { "source": "payment", "target": "submit_payment", "type": "HAS_ACTION" },
+
+    { "source": "cart",           "target": "checkout_feature", "type": "PART_OF" },
+    { "source": "checkout",       "target": "checkout_feature", "type": "PART_OF" },
+    { "source": "payment",        "target": "checkout_feature", "type": "PART_OF" },
+    { "source": "confirmation",   "target": "checkout_feature", "type": "PART_OF" },
+    { "source": "apply_discount", "target": "checkout_feature", "type": "PART_OF" },
+    { "source": "remove_item",    "target": "checkout_feature", "type": "PART_OF" },
+    { "source": "submit_payment", "target": "checkout_feature", "type": "PART_OF" }
+  ],
+  "past_bugs": [
+    {
+      "id": "BUG-1",
+      "node_id": "remove_item",
+      "description": "Order total not recalculated after coupon removal"
+    },
+    {
+      "id": "BUG-2",
+      "node_id": "apply_discount",
+      "description": "Expired discount code shows no error"
+    }
+  ]
+}

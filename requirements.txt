@@ -1,0 +1,14 @@
+# Core (needed for the guaranteed, zero-setup demo)
+networkx>=3.0
+pyvis>=0.3.2
+
+# LLM test generation
+# Gemini is the primary provider (GEMINI_API_KEY); Anthropic is also supported
+# (ANTHROPIC_API_KEY). Neither is required — the tool falls back to a built-in
+# template generator so it runs with zero setup.
+google-genai>=1.0.0
+anthropic>=0.40.0
+rich>=13.0
+
+# Optional bonus: live crawling (run `playwright install chromium` after pip install)
+playwright>=1.40.0
